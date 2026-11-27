@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: apple-website-service
+  namespace: apple-website
+spec:
+  type: LoadBalancer
+  selector:
+    app: apple-website
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8000

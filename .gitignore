@@ -38,3 +38,22 @@ dist/
 
 data.json
 db.sqlite3.backup
+@"
+**/.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+"@ | Add-Content .gitignore
+# Terraform local files
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+!*.tfvars.example
+
+# Local build/debug output
+build-error.txt
+
+# Kubernetes secrets
+k8s/secret.yaml

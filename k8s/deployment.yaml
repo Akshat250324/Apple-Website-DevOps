@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: apple-website
+  namespace: apple-website
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: apple-website
+  template:
+    metadata:
+      labels:
+        app: apple-website
+    spec:
+      containers:
+        - name: apple-website
+          image: 782091841587.dkr.ecr.ap-south-1.amazonaws.com/apple-website:v1
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: apple-website-config
+            - secretRef:
+                name: apple-website-secret
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"

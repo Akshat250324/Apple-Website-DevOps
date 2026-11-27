@@ -4,7 +4,6 @@
 __pycache__/
 *.py[cod]
 
-db.sqlite3
 db.sqlite3.backup
 data.json
 
@@ -14,3 +13,5 @@ data.json
 
 .vscode/
 .idea/
+.env.*
+staticfiles/
