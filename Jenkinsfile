@@ -7,6 +7,7 @@ pipeline {
         EKS_CLUSTER = 'apple-website-eks'
         ECR_REPO    = 'apple-website'
         K8S_NS      = 'apple-website'
+        PATH = "/usr/local/bin:/usr/bin:/bin:${env.PATH}"
     }
 
     stages {
